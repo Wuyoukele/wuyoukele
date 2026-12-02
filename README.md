@@ -35,3 +35,8 @@ https://raw.githubusercontent.com/Wuyoukele/wuyoukele/main/Wuyoukele.sgmodule
 - 123 云盘去广告（可莉）
 
 本合并文件包含 GPL-2.0 协议的 AllInOne 内容，整体遵循 GPL-2.0 开源协议，见 [LICENSE](LICENSE)。
+
+## 免责声明
+
+- 本仓库仅供个人学习与使用，请勿用于商业用途；不提供任何担保。
+- 各原模块的版权归各自作者所有；如任何权利人认为本仓库内容有问题，请在仓库提 Issue，我会尽快处理。
