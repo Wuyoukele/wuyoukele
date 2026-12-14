@@ -465,6 +465,10 @@ URL-REGEX,^https?:\/\/api\.weibo\.cn\/2\/(push\/active|client\/addlog_batch|ad\/
 URL-REGEX,^https?:\/\/api-cloudim\.api\.weibo\.com\/v1\/log\/,REJECT
 DOMAIN-SUFFIX,biz.weibo.com,REJECT
 DOMAIN,bootpreload.uve.weibo.com,REJECT
+# 微博实时开屏（2026-12-14 补）：预加载被拦/无缓存时微博改走 bootrealtime 实时拉开屏，
+# fmz200 独立微博模块（#!date=2025-12-16）以 [Map Local] 空响应处理此域，现模块此前整段漏掉；
+# Apps Connect 不执行脚本，路由层直拦同 bootpreload 先例，Map Local 空响应一并补作兜底（见 [Map Local] 微博段）
+DOMAIN,bootrealtime.uve.weibo.com,REJECT
 DOMAIN-SUFFIX,fastimage.uve.weibo.com,REJECT
 DOMAIN-SUFFIX,adimg.vue.weibo.com,REJECT
 DOMAIN-SUFFIX,zymo.mps.weibo.com,REJECT
@@ -1559,6 +1563,9 @@ bili-proto = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bili
 ^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v\d\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # 来源：腾讯视频去广告（LoonKissSurge，RuCu6，2025-05-13；模块自述不再维护，客户端>8.9.40可能失效）
 ^https?:\/\/vv\.video\.qq\.com\/(diff|get)vmind data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 来源：微博开屏（fmz200 独立微博模块 #!date=2025-12-16，2026-12-14 补；[Rule] 已直拦两域，此处为空响应兜底，MITM *.uve.weibo.com 已覆盖）
+^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/bootpreload\.uve\.weibo\.com\/v\d\/ad\/preload data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
 # 来源：知乎去广告
