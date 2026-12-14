@@ -1868,6 +1868,8 @@ bili-proto = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bili
 ^https?:\/\/goblin\.hupu\.com\/.+\/interfaceAd\/getOther - reject
 # JD.com
 ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=getWidgetV1052 - reject
+# 京东开屏（2026-12-14 TAN 反馈跳不过）：上游 fmz200 只有 jingdong.js 脚本改 start 返回，Apps Connect 不执行脚本；改路由层精确 reject 开屏两接口，pattern 锁定 functionId=start/welcomeHome 边界，不误伤 api.m.jd.com 其他接口
+^https?:\/\/api\.m\.jd\.com\/client\.action\?(.*&)?functionId=(start|welcomeHome)(&|$) - reject
 # PSBC
 ^https?:\/\/static\.mobile-bank\.psbc\.com\/mgs - reject
 # QQMusic
