@@ -4487,6 +4487,11 @@ https://ios.sspai.com/api/v3/recommend/page/get\?ad.*ios_home_modal - reject
 ^https:\/\/www\.zhihu\.com\/api\/v4/(?:answers|questions)\/\d+/related-readings data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 知乎登录弹窗补漏（2026-12-14）：guide_center 引导策略此前只有 [Rule] URL-REGEX、appcloud2/m-cloud 推送配置此前只有脚本，Apps Connect 均不生效；改 Map Local 空响应。m-cloud 路径上游 fmz200 为 /api/cloud/config/all、现脚本为 /api/cloud/zhihu/config/all，两写法都收
+^https:\/\/api\.zhihu\.com\/guide_center\/strategy data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/appcloud2\.zhihu\.com\/v3\/config data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/(?:zhihu\/)?config\/all data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/api\.zhihu\.com\/fringe\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # 来源：小红书去广告
 ^https:\/\/ci\.xiaohongshu\.com\/system_config\/watermark data-type=tiny-gif status-code=200
 ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
